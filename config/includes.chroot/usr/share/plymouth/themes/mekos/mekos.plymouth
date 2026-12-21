@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MekOS
+Description=The start screen of MekOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mekos
+ScriptFile=/usr/share/plymouth/themes/mekos/mekos.script

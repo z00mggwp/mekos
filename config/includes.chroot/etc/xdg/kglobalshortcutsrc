@@ -1,0 +1,13 @@
+[kwin]
+Window Close=Meta+Q\tAlt+F4,Alt+F4,Close Window
+Window Minimize=Meta+M,Meta+PgDown,Minimize Window
+Window Fullscreen=Meta+Ctrl+F,,Make Window Fullscreen
+Overview=Meta+Up\tMeta+W,Meta+W,Toggle Overview
+Walk Through Windows=Meta+Tab\tAlt+Tab,Alt+Tab,Walk Through Windows
+
+[services][org.kde.krunner.desktop]
+_launch=Meta+Space\tAlt+Space\tAlt+F2
+
+[services][org.kde.spectacle.desktop]
+FullScreenScreenShot=Meta+Shift+3
+RectangularRegionScreenShot=Meta+Shift+4

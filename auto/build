@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+lb build noauto "$@" 2>&1 | tee build.log
+ls mekos-0.1*.iso > /dev/null

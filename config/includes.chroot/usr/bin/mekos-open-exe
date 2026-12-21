@@ -1,0 +1,77 @@
+#!/bin/sh
+# Opens Windows programs (.exe), installers (.msi), shortcuts (.lnk) and scripts (.bat) with Wine.
+# Everything Windows programs write goes to one folder, which can be deleted to start again.
+set -u
+
+export WINEPREFIX="${MEKOS_WINDOWS:-${XDG_DATA_HOME:-$HOME/.local/share}/mekos/windows}"
+export WINEDEBUG="${WINEDEBUG:--all}"
+TITLE="Windows program"
+
+say() { kdialog --title "$TITLE" --error "$1" 2> /dev/null || printf '%s\n' "$1" >&2; }
+
+if [ "${1:-}" = "--reset" ]; then
+    # Only ever delete a folder that Wine made: never the home folder, a parent of it, or something unknown
+    folder=$(realpath -m -- "$WINEPREFIX")
+    home=$(realpath -m -- "$HOME")
+    case "$home/" in "$folder"/*) say "Refusing to delete $folder"; exit 1 ;; esac
+    if [ "$folder" = / ] || [ ! -d "$folder/drive_c" ] || [ ! -f "$folder/system.reg" ]; then
+        say "There are no Windows programs to delete."
+        exit 1
+    fi
+    kdialog --title "$TITLE" --warningcontinuecancel "Delete all installed Windows programs and their files?" || exit 0
+    wineserver -k 2> /dev/null
+    rm -rf --one-file-system -- "$folder"
+    exit 0
+fi
+
+if [ $# -ne 1 ]; then
+    echo "Usage: mekos-open-exe FILE | --reset" >&2
+    exit 2
+fi
+if [ ! -f "$1" ]; then
+    say "This file does not exist: $1"
+    exit 1
+fi
+file=$(realpath -- "$1")
+name=$(basename -- "$file")
+
+if ! command -v wine > /dev/null; then
+    say "Wine is not installed. Install the package \"wine\" to open Windows programs."
+    exit 1
+fi
+
+# Windows malware works in Wine too and can reach your files, so ask before a file runs for the first time.
+trusted="${XDG_CONFIG_HOME:-$HOME/.config}/mekos/trusted-programs"
+sum=$(sha256sum -- "$file" | cut -d ' ' -f 1)
+if ! grep -qxF "$sum" "$trusted" 2> /dev/null; then
+    kdialog --title "$TITLE" --icon dialog-warning --yes-label "Open" --no-label "Cancel" --warningyesno \
+"Open \"$name\"?
+
+Windows programs can read and change your files. Only open programs from a source you trust.
+Some programs and most online games with anti-cheat do not work on Linux." || exit 0
+    mkdir -p -- "$(dirname -- "$trusted")"
+    printf '%s\n' "$sum" >> "$trusted"
+fi
+
+if [ ! -d "$WINEPREFIX/drive_c" ]; then
+    mkdir -p -- "$WINEPREFIX"
+    kdialog --title "$TITLE" --passivepopup "Preparing for the first Windows program. This takes about a minute." 15 &
+    if ! wineboot --init; then
+        say "Windows support could not be prepared."
+        exit 1
+    fi
+    wineserver -w
+fi
+
+cd -- "$(dirname -- "$file")" || exit 1
+case $(printf '%s' "$name" | tr '[:upper:]' '[:lower:]') in
+    *.msi) wine msiexec /i "$(winepath -w "$file")" ;;
+    *)     wine start /wait /unix "$file" ;;
+esac
+code=$?
+if [ "$code" -ne 0 ]; then
+    say "\"$name\" ended with an error ($code). It may not work on Linux.
+
+winehq.org has a list of programs that work. The app Bottles, which you can get from the software center, has more settings."
+fi
+exit "$code"

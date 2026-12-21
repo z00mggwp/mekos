@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.mekos.dark.desktop",
+        "Name": "MekOS Dark",
+        "Description": "The dark look of MekOS",
+        "License": "MIT",
+        "Authors": [
+            {
+                "Name": "MekOS project"
+            }
+        ],
+        "Category": ""
+    },
+    "X-Plasma-APIVersion": "2"
+}

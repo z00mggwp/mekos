@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+# Debian 13 (trixie) with a hybrid image that starts from USB sticks on BIOS and UEFI computers
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free-firmware" \
+  --security true \
+  --updates true \
+  --debian-installer none \
+  --binary-images iso-hybrid \
+  --bootloaders "grub-efi grub-pc" \
+  --uefi-secure-boot enable \
+  --apt-recommends false \
+  --memtest none \
+  --iso-application MekOS \
+  --iso-publisher "MekOS project" \
+  --iso-volume "MekOS 0.1" \
+  --image-name mekos-0.1 \
+  --bootappend-live "boot=live components quiet splash username=mekos hostname=mekos user-fullname=MekOS" \
+  "$@"

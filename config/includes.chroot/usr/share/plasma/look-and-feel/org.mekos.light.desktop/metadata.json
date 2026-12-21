@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.mekos.light.desktop",
+        "Name": "MekOS Light",
+        "Description": "The light look of MekOS",
+        "License": "MIT",
+        "Authors": [
+            {
+                "Name": "MekOS project"
+            }
+        ],
+        "Category": ""
+    },
+    "X-Plasma-APIVersion": "2"
+}

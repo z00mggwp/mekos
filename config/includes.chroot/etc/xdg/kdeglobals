@@ -1,0 +1,17 @@
+[General]
+ColorScheme=MekOSLight
+font=Inter,10,-1,5,400,0,0,0,0,0
+menuFont=Inter,10,-1,5,400,0,0,0,0,0
+toolBarFont=Inter,10,-1,5,400,0,0,0,0,0
+smallestReadableFont=Inter,8,-1,5,400,0,0,0,0,0
+AccentColor=214,92,54
+
+[Icons]
+Theme=Papirus
+
+[KDE]
+LookAndFeelPackage=org.mekos.light.desktop
+SingleClick=false
+
+[WM]
+activeFont=Inter,10,-1,5,600,0,0,0,0,0

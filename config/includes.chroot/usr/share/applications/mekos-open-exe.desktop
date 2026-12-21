@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Windows Program
+Name[tr]=Windows Programı
+Comment=Open Windows programs and installers
+Comment[tr]=Windows programlarını ve kurulumlarını aç
+Exec=mekos-open-exe %f
+Icon=wine
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/vnd.microsoft.portable-executable;application/x-msdownload;application/x-msi;application/x-ms-shortcut;application/x-bat;

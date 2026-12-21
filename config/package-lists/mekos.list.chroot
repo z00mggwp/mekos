@@ -1,0 +1,86 @@
+# Starting and hardware
+linux-image-amd64
+live-boot
+live-config
+live-config-systemd
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-sof-signed
+plymouth
+plymouth-label
+zram-tools
+fwupd
+# Firewall: nothing from outside can connect, see the hook
+ufw
+sudo
+bash-completion
+curl
+ca-certificates
+
+# Desktop
+plasma-desktop
+plasma-workspace
+kwin-wayland
+kwin-x11
+sddm
+sddm-theme-breeze
+kde-config-sddm
+kde-config-gtk-style
+plasma-widgets-addons
+plasma-runners-addons
+plasma-nm
+plasma-pa
+powerdevil
+kscreen
+bluedevil
+print-manager
+cups
+xdg-desktop-portal-kde
+pipewire-audio
+network-manager
+# Menus of GTK apps in the bar at the top
+appmenu-gtk3-module
+breeze
+breeze-gtk-theme
+papirus-icon-theme
+fonts-inter
+fonts-noto-color-emoji
+fonts-noto-core
+
+# Apps
+systemsettings
+dolphin
+konsole
+kate
+ark
+gwenview
+okular
+kcalc
+kde-spectacle
+haruna
+firefox-esr
+partitionmanager
+timeshift
+kdeconnect
+plasma-discover
+plasma-discover-backend-flatpak
+flatpak
+
+# Windows programs (the 32-bit part is added by a hook)
+wine
+wine64
+winetricks
+winbind
+kdialog
+icoutils
+
+# Installing to disk
+calamares
+calamares-settings-debian
+grub-efi-amd64-signed
+shim-signed
+
+# Used while building
+librsvg2-bin

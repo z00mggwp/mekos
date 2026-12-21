@@ -1,0 +1,72 @@
+#!/bin/sh
+# Runs inside the new system after all packages are installed.
+set -e
+
+need() { [ -e "$1" ] || { echo "MekOS: $1 is missing" >&2; exit 1; }; }
+
+# 32-bit Windows programs, which most installers still are
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends wine32:i386 libgl1-mesa-dri:i386 mesa-vulkan-drivers mesa-vulkan-drivers:i386
+
+# The name of the system. "ID_LIKE" lets programs treat it as Debian.
+dpkg-divert --local --rename --add /usr/lib/os-release
+cat > /usr/lib/os-release << 'END'
+PRETTY_NAME="MekOS 0.1"
+NAME="MekOS"
+VERSION_ID="0.1"
+VERSION="0.1 (Nemrut)"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+ID=mekos
+ID_LIKE=debian
+LOGO=mekos
+HOME_URL="https://github.com/z00mggwp/mekos"
+BUG_REPORT_URL="https://github.com/z00mggwp/mekos/issues"
+END
+printf 'MekOS 0.1 \\n \\l\n\n' > /etc/issue
+
+# Pictures
+images=/usr/share/wallpapers/MekOS/contents/images
+mkdir -p "$images"
+rsvg-convert -w 3840 -h 2160 /usr/share/mekos/wallpaper.svg -o "$images/3840x2160.png"
+rsvg-convert -w 1920 -h 1080 /usr/share/mekos/wallpaper.svg -o "$images/1920x1080.png"
+rsvg-convert -w 640 -h 360 /usr/share/mekos/wallpaper.svg -o /usr/share/wallpapers/MekOS/contents/screenshot.png
+theme=/usr/share/plymouth/themes/mekos
+rsvg-convert -w 160 -h 160 /usr/share/mekos/logo.svg -o "$theme/logo.png"
+printf '<svg xmlns="http://www.w3.org/2000/svg" width="280" height="6"><rect width="280" height="6" rx="3" fill="#4a3f56"/></svg>' | rsvg-convert -o "$theme/track.png"
+printf '<svg xmlns="http://www.w3.org/2000/svg" width="280" height="6"><rect width="280" height="6" rx="3" fill="#d65c36"/></svg>' | rsvg-convert -o "$theme/bar.png"
+brand=/etc/calamares/branding/mekos
+rsvg-convert -w 256 -h 256 /usr/share/mekos/logo.svg -o "$brand/logo.png"
+cp "$images/1920x1080.png" "$brand/welcome.png"
+mkdir -p /usr/share/icons/hicolor/scalable/apps
+cp /usr/share/mekos/logo.svg /usr/share/icons/hicolor/scalable/apps/mekos.svg
+
+# Installer: keep the steps from Debian, show our name and pictures
+need /etc/calamares/settings.conf
+sed -i 's/^branding:.*/branding: mekos/' /etc/calamares/settings.conf
+grep -q '^branding: mekos$' /etc/calamares/settings.conf
+# The signed boot loader from Debian only looks for its settings in EFI/debian. With another name, a computer with
+# Secure Boot would not start after installing.
+need /etc/calamares/modules/bootloader.conf
+sed -i '/^efiBootloaderId:/d' /etc/calamares/modules/bootloader.conf
+echo 'efiBootloaderId: "debian"' >> /etc/calamares/modules/bootloader.conf
+
+plymouth-set-default-theme mekos
+systemctl enable sddm NetworkManager bluetooth cups
+# Refuse connections from outside. No program for remote access is installed.
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+grep -q '^ENABLED=yes' /etc/ufw/ufw.conf
+grep -q '^DEFAULT_INPUT_POLICY="DROP"' /etc/default/ufw
+systemctl enable ufw
+flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+update-desktop-database /usr/share/applications || true
+
+# Fail the build here instead of giving people a system with a broken desktop
+for plugin in $(printf '%s\n' /usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration*/org.kde.kwin.aurorae.so); do need "$plugin"; done
+for applet in kickoff appmenu panelspacer systemtray digitalclock icontasks trash; do need "/usr/share/plasma/plasmoids/org.kde.plasma.$applet"; done
+for app in org.kde.dolphin firefox-esr org.kde.discover org.kde.kate org.kde.konsole systemsettings mekos-open-exe; do need "/usr/share/applications/$app.desktop"; done
+wine --version
+
+update-initramfs -u
+apt-get clean

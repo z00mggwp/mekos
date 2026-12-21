@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MekOS project"
+            }
+        ],
+        "Id": "MekOS",
+        "License": "CC0-1.0",
+        "Name": "MekOS: Nemrut at sunrise"
+    }
+}
