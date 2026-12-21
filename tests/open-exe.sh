@@ -1,5 +1,7 @@
 #!/bin/sh
 # Tests mekos-open-exe with stand-ins for wine and kdialog. Needs no Wine and no desktop.
+# The stand-ins below are written with single quotes on purpose: their variables are read when they run.
+# shellcheck disable=SC2016
 set -eu
 script=$(realpath "$(dirname "$0")/../config/includes.chroot/usr/bin/mekos-open-exe")
 dir=$(mktemp -d)
