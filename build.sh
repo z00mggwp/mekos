@@ -6,16 +6,14 @@ cd "$(dirname "$0")"
 chmod +x auto/* config/hooks/normal/*.chroot config/includes.chroot/usr/bin/*
 # The wallpaper is kept in artwork/ and copied, so that there is only one source
 cp artwork/wallpaper.svg config/includes.chroot/usr/share/mekos/wallpaper.svg
-# The menu that appears first. Our copy of the menu from live-build, so that new versions of it are used.
-menu=config/bootloaders/grub-pc
+# The menu that appears first. The rest comes from live-build.
+defaults=/usr/share/live/build/bootloaders/grub-pc/config.cfg
+[ -f "$defaults" ] || { echo "live-build has moved $defaults" >&2; exit 1; }
 rm -rf config/bootloaders
-mkdir -p config/bootloaders
-cp -r /usr/share/live/build/bootloaders/grub-pc "$menu"
-[ -f "$menu/config.cfg" ] || { echo "live-build has no grub-pc/config.cfg any more" >&2; exit 1; }
-# Without a timeout, the computer waits in the menu forever
-printf '\nset default=0\nset timeout=5\n' >> "$menu/config.cfg"
-rm -f "$menu"/splash.*
-cp artwork/boot-menu.svg "$menu/splash.svg.in"
+mkdir -p config/bootloaders/grub-pc
+# Without a timeout, the computer waits in the menu forever. The default menu also beeps.
+{ grep -v '^play ' "$defaults"; printf '\nset timeout=5\n'; } > config/bootloaders/grub-pc/config.cfg
+cp artwork/boot-menu.svg config/bootloaders/splash.svg
 lb clean
 lb config
 lb build
