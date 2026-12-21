@@ -1,0 +1,25 @@
+#!/bin/sh
+# Run by live-config when MekOS starts from a USB stick or ISO, never on an installed system:
+# the installer copies the original files, not what is written here.
+set -e
+
+user="${LIVE_USERNAME:-mekos}"
+
+# Straight to the desktop
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/zz-live.conf << END
+[Autologin]
+User=$user
+Session=plasma
+END
+
+# Nobody knows the password of the live user, so do not lock the screen or sleep
+cat > /etc/xdg/kscreenlockerrc << END
+[Daemon]
+Autolock=false
+LockOnResume=false
+Timeout=0
+END
+
+mkdir -p /var/lib/live/config
+touch /var/lib/live/config/mekos

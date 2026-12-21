@@ -3,6 +3,12 @@ linux-image-amd64
 live-boot
 live-config
 live-config-systemd
+# live-config makes the user, language and keyboard of the live system with these
+user-setup
+locales
+keyboard-configuration
+iproute2
+whiptail
 firmware-linux
 firmware-iwlwifi
 firmware-realtek

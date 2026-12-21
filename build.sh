@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 [ "$(id -u)" = 0 ] || { echo "Run this as root" >&2; exit 1; }
-chmod +x auto/* config/hooks/normal/*.chroot config/includes.chroot/usr/bin/*
+chmod +x auto/* config/hooks/normal/*.chroot config/includes.chroot/usr/bin/* config/includes.chroot/usr/lib/live/config/*
 # The wallpaper is kept in artwork/ and copied, so that there is only one source
 cp artwork/wallpaper.svg config/includes.chroot/usr/share/mekos/wallpaper.svg
 # The menu that appears first. The rest comes from live-build.

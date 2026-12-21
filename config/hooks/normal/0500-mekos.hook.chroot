@@ -66,6 +66,10 @@ update-desktop-database /usr/share/applications || true
 for plugin in $(printf '%s\n' /usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration*/org.kde.kwin.aurorae.so); do need "$plugin"; done
 for applet in kickoff appmenu panelspacer systemtray digitalclock icontasks trash; do need "/usr/share/plasma/plasmoids/org.kde.plasma.$applet"; done
 for app in org.kde.dolphin firefox-esr org.kde.discover org.kde.kate org.kde.konsole systemsettings mekos-open-exe; do need "/usr/share/applications/$app.desktop"; done
+need /usr/share/wayland-sessions/plasma.desktop
+need /usr/lib/live/config/9990-mekos
+[ -x /usr/lib/live/config/9990-mekos ]
+command -v user-setup-apply > /dev/null || need /usr/lib/user-setup/user-setup-apply
 wine --version
 
 update-initramfs -u

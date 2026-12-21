@@ -18,7 +18,7 @@ jobs:
       - run: python3 tests/check.py --packages
       - run: sh tests/open-exe.sh
       - run: python3 tests/desktop-test.py
-      - run: shellcheck config/includes.chroot/usr/bin/mekos-open-exe config/hooks/normal/*.chroot auto/* tests/*.sh
+      - run: shellcheck config/includes.chroot/usr/bin/mekos-open-exe config/includes.chroot/usr/lib/live/config/* config/hooks/normal/*.chroot auto/* tests/*.sh
 
   iso:
     needs: check
