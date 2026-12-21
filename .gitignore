@@ -11,6 +11,7 @@ binary.*
 SHA256SUMS
 screenshots/
 config/binary
+config/bootloaders/
 config/bootstrap
 config/chroot
 config/common

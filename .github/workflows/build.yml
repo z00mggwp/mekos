@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tests/check.py --packages
       - run: sh tests/open-exe.sh
+      - run: python3 tests/desktop-test.py
       - run: shellcheck config/includes.chroot/usr/bin/mekos-open-exe config/hooks/normal/*.chroot auto/* tests/*.sh
 
   iso:
@@ -43,8 +44,10 @@ jobs:
         with:
           name: screenshots
           path: screenshots/
-      - run: sha256sum mekos-0.1*.iso | tee SHA256SUMS && ls -lh mekos-0.1*.iso
+      - if: always()
+        run: sha256sum mekos-0.1*.iso | tee SHA256SUMS && ls -lh mekos-0.1*.iso
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mekos-iso
           path: |
