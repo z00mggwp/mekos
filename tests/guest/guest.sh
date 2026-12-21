@@ -1,5 +1,6 @@
 #!/bin/sh
 # Runs inside the live system, started by tests/use.py from a second CD.
+# shellcheck disable=SC1091,SC2016
 # Lines on the serial port: "ok ...", "FAIL ...", "SHOT name" (the test takes a picture), "END".
 here=$(dirname "$0")
 sudo chmod 666 /dev/ttyS0
@@ -45,5 +46,5 @@ say "SHORTCUT"
 check "Meta+Space opens the search" window krunner
 sleep 2; shot search
 say "     $(free -m | sed -n 2p)"
-say "     $(ls /usr/share/applications | grep -i -E 'calamares|install' | tr '\n' ' ')"
+say "     $(dpkg-query -Wf '${Installed-Size} ${Package}\n' | sort -rn | head -n 30 | tr '\n' ',')"
 say "END"
