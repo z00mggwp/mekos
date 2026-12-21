@@ -55,6 +55,7 @@ sed -i '/^efiBootloaderId:/d' /etc/calamares/modules/bootloader.conf
 echo 'efiBootloaderId: "debian"' >> /etc/calamares/modules/bootloader.conf
 
 need /var/cache/cracklib/cracklib_dict.pwd
+for tool in unsquashfs rsync mkfs.ext4 mkfs.fat parted sgdisk cryptsetup efibootmgr; do command -v "$tool" > /dev/null || { echo "MekOS: the installer needs $tool" >&2; exit 1; }; done
 installer=/usr/share/applications/calamares-install-debian.desktop
 need "$installer"
 sed -i -e 's/^Name=.*/Name=Install MekOS/' -e '/^Name\[/d' -e 's/^Comment=.*/Comment=Put MekOS on this computer/' -e '/^Comment\[/d' -e 's/^Icon=.*/Icon=mekos/' "$installer"

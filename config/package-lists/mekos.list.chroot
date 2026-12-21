@@ -86,6 +86,18 @@ calamares
 calamares-settings-debian
 # Without its word list, the installer refuses every password
 cracklib-runtime
+# It unpacks the system with these, and makes partitions
+squashfs-tools
+rsync
+dosfstools
+e2fsprogs
+parted
+gdisk
+cryptsetup
+cryptsetup-initramfs
+keyutils
+efibootmgr
+os-prober
 grub-efi-amd64-signed
 shim-signed
 
