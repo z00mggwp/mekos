@@ -80,6 +80,7 @@ winetricks
 winbind
 kdialog
 icoutils
+desktop-file-utils
 
 # Installing to disk
 calamares
@@ -98,6 +99,7 @@ cryptsetup-initramfs
 keyutils
 efibootmgr
 os-prober
+util-linux-extra
 grub-efi-amd64-signed
 shim-signed
 

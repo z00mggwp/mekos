@@ -18,7 +18,7 @@ jobs:
       - run: python3 tests/check.py --packages
       - run: sh tests/open-exe.sh
       - run: python3 tests/desktop-test.py
-      - run: shellcheck config/includes.chroot/usr/bin/mekos-open-exe config/includes.chroot/usr/lib/live/config/* config/hooks/normal/*.chroot auto/* tests/*.sh
+      - run: shellcheck config/includes.chroot/usr/bin/mekos-open-exe config/includes.chroot/usr/lib/live/config/* config/hooks/normal/*.chroot auto/* tests/*.sh tests/guest/*.sh
 
   iso:
     needs: check
@@ -32,24 +32,29 @@ jobs:
         run: |
           docker run --rm --privileged -v "$PWD:/mekos" -w /mekos debian:trixie sh -ec '
             apt-get update
-            apt-get install -y --no-install-recommends live-build ca-certificates debian-archive-keyring
+            apt-get install -y --no-install-recommends live-build apt-utils ca-certificates debian-archive-keyring
             ./build.sh'
       - name: Use it in a virtual machine
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf netpbm xorriso gcc-mingw-w64-x86-64 gcc-mingw-w64-i686
           sudo chmod 666 /dev/kvm || true
-          mkdir cd && cp tests/guest/guest.sh cd/
+          mkdir cd && cp tests/guest/*.sh cd/
           x86_64-w64-mingw32-gcc -O2 -mwindows -o cd/hello64.exe tests/guest/hello.c
           i686-w64-mingw32-gcc -O2 -mwindows -o cd/hello32.exe tests/guest/hello.c
           xorriso -as mkisofs -quiet -V MEKTEST -J -r -o files.iso cd
           python3 tests/use.py mekos-0.1*.iso files.iso
+      - name: Install it on an old and on a new kind of computer
+        run: |
+          python3 tests/install.py mekos-0.1*.iso files.iso bios
+          rm -f disk*.qcow2
+          python3 tests/install.py mekos-0.1*.iso files.iso uefi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: screenshots
           path: |
-            screenshots/*.png
-            serial.log
+            screenshots/**/*.png
+            *.log
       - if: always()
         run: sha256sum mekos-0.1*.iso | tee SHA256SUMS && ls -lh mekos-0.1*.iso
       - uses: actions/upload-artifact@v4

@@ -31,7 +31,7 @@ You need Debian 13, or Docker:
 
 ```sh
 docker run --rm --privileged -v "$PWD:/mekos" -w /mekos debian:trixie sh -c \
-  'apt-get update && apt-get install -y live-build ca-certificates && ./build.sh'
+  'apt-get update && apt-get install -y live-build apt-utils ca-certificates && ./build.sh'
 ```
 
 `python3 tests/check.py` checks the files and `sh tests/open-exe.sh` tests the Windows program opener. GitHub Actions also builds the ISO and starts it in a virtual machine.

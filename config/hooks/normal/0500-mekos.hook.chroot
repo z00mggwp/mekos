@@ -68,7 +68,7 @@ grep -q '^ENABLED=yes' /etc/ufw/ufw.conf
 grep -q '^DEFAULT_INPUT_POLICY="DROP"' /etc/default/ufw
 systemctl enable ufw
 flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-update-desktop-database /usr/share/applications || true
+update-desktop-database /usr/share/applications
 
 # Fail the build here instead of giving people a system with a broken desktop
 for plugin in $(printf '%s\n' /usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration*/org.kde.kwin.aurorae.so); do need "$plugin"; done

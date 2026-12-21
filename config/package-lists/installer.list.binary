@@ -1,6 +1,7 @@
 # These are not in the live system, because they exclude each other, but on the ISO:
 # the installer takes the boot loader that fits the computer, also without internet
 grub-pc
+grub-efi
 grub-efi-amd64
 grub-efi-amd64-signed
 shim-signed
