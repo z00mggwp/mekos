@@ -14,6 +14,9 @@ mkdir -p config/bootloaders/grub-pc
 # Without a timeout, the computer waits in the menu forever. The default menu also beeps.
 { grep -v '^play ' "$defaults"; printf '\nset timeout=5\n'; } > config/bootloaders/grub-pc/config.cfg
 cp artwork/boot-menu.svg config/bootloaders/splash.svg
+# The picture already has a title
+mkdir -p config/bootloaders/grub-pc/live-theme
+sed 's/^title-text:.*/title-text: ""/' /usr/share/live/build/bootloaders/grub-pc/live-theme/theme.txt > config/bootloaders/grub-pc/live-theme/theme.txt
 lb clean
 lb config
 lb build

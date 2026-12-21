@@ -16,6 +16,12 @@ var clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("showDate", true);
 clock.writeConfig("dateDisplayFormat", "BesideTime");
+clock.writeConfig("dateFormat", "custom");
+clock.writeConfig("customDateFormat", "ddd d MMM");
+clock.writeConfig("autoFontAndSize", false);
+clock.writeConfig("fontFamily", "Inter");
+clock.writeConfig("fontWeight", 500);
+clock.writeConfig("fontSize", 10);
 
 var dock = new Panel;
 dock.location = "bottom";
@@ -27,14 +33,19 @@ dock.hiding = "dodgewindows";
 
 var tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
-tasks.writeConfig("launchers", [
+var launchers = [
     "applications:org.kde.dolphin.desktop",
     "applications:firefox-esr.desktop",
     "applications:org.kde.discover.desktop",
     "applications:org.kde.kate.desktop",
     "applications:org.kde.konsole.desktop",
     "applications:systemsettings.desktop"
-]);
+];
+// The installer is only in the live system; it removes itself from the installed one
+if (applicationExists("calamares-install-debian")) {
+    launchers.push("applications:calamares-install-debian.desktop");
+}
+tasks.writeConfig("launchers", launchers);
 dock.addWidget("org.kde.plasma.trash");
 
 var all = desktops();

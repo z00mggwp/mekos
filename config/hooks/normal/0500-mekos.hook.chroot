@@ -24,6 +24,8 @@ LOGO=mekos
 HOME_URL="https://github.com/z00mggwp/mekos"
 BUG_REPORT_URL="https://github.com/z00mggwp/mekos/issues"
 END
+# live-build can leave a copy of the file from Debian here
+ln -sf ../usr/lib/os-release /etc/os-release
 printf 'MekOS 0.1 \\n \\l\n\n' > /etc/issue
 
 # Pictures
@@ -51,6 +53,10 @@ grep -q '^branding: mekos$' /etc/calamares/settings.conf
 need /etc/calamares/modules/bootloader.conf
 sed -i '/^efiBootloaderId:/d' /etc/calamares/modules/bootloader.conf
 echo 'efiBootloaderId: "debian"' >> /etc/calamares/modules/bootloader.conf
+
+installer=/usr/share/applications/calamares-install-debian.desktop
+need "$installer"
+sed -i -e 's/^Name=.*/Name=Install MekOS/' -e '/^Name\[/d' -e 's/^Comment=.*/Comment=Put MekOS on this computer/' -e '/^Comment\[/d' -e 's/^Icon=.*/Icon=mekos/' "$installer"
 
 plymouth-set-default-theme mekos
 systemctl enable sddm NetworkManager bluetooth cups
