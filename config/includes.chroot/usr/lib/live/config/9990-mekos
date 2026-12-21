@@ -21,5 +21,22 @@ LockOnResume=false
 Timeout=0
 END
 
+# Installing takes a while, and the computer must not go to sleep in the middle of it
+cat > /etc/xdg/powerdevilrc << END
+[AC][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[AC][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[Battery][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=0
+END
+
 mkdir -p /var/lib/live/config
 touch /var/lib/live/config/mekos

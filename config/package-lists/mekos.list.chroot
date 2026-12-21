@@ -84,6 +84,8 @@ icoutils
 # Installing to disk
 calamares
 calamares-settings-debian
+# Without its word list, the installer refuses every password
+cracklib-runtime
 grub-efi-amd64-signed
 shim-signed
 
