@@ -1,0 +1,3 @@
+# On the ISO, but not in the live system: the installer takes the boot loader that fits the
+# computer, also without internet. The two exclude each other, so each has its own list.
+grub-pc
