@@ -9,7 +9,19 @@ locales
 keyboard-configuration
 iproute2
 whiptail
-firmware-linux
+# Firmware for home computers. Without a list, live-build adds all of it, also for server hardware
+firmware-linux-free
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-intel-misc
+firmware-intel-sound
+firmware-nvidia-graphics
+firmware-mediatek
+firmware-brcm80211
+firmware-cirrus
+intel-microcode
+amd64-microcode
 firmware-iwlwifi
 firmware-realtek
 firmware-atheros

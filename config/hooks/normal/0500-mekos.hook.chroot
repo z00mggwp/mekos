@@ -60,6 +60,11 @@ installer=/usr/share/applications/calamares-install-debian.desktop
 need "$installer"
 sed -i -e 's/^Name=.*/Name=Install MekOS/' -e '/^Name\[/d' -e 's/^Comment=.*/Comment=Put MekOS on this computer/' -e '/^Comment\[/d' -e 's/^Icon=.*/Icon=mekos/' "$installer"
 
+# After installing, the installer is of no use
+packages=/etc/calamares/modules/packages.conf
+sed -i "s/^\( *- \)'calamares-settings-debian'/&\n\1'calamares'/" "$packages"
+grep -q "'calamares'" "$packages"
+
 plymouth-set-default-theme mekos
 systemctl enable sddm NetworkManager bluetooth cups
 # Refuse connections from outside. No program for remote access is installed.

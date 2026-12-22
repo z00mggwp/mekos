@@ -14,6 +14,8 @@ lb config noauto \
   --uefi-secure-boot enable \
   --apt-recommends false \
   --memtest none \
+  --firmware-chroot false \
+  --firmware-binary false \
   --iso-application MekOS \
   --iso-publisher "MekOS project" \
   --iso-volume "MekOS 0.1" \
