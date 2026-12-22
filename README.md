@@ -2,9 +2,17 @@
 
 A Linux system for people who like a calm desktop: the menus of the open app at the top, a dock at the bottom, search with one shortcut. It also opens Windows programs with a double click.
 
-> **Status: first draft, not released.** The ISO has not been built or started yet. Until it has been tested, use it only in a virtual machine. **Do not install it on a computer with files you need:** installing can erase the whole disk.
+![The desktop of MekOS](docs/desktop.png)
 
-![The wallpaper of MekOS: Mount Nemrut at sunrise](artwork/wallpaper.svg)
+> **Status: works in a virtual machine, not released yet.** Every build is started, used and installed on an empty virtual disk by a test, with BIOS and with UEFI, without internet. It has **not** been tried on a real computer: Wi-Fi, sound, graphics cards, sleep and Secure Boot are untested. **Do not install it on a computer with files you need.** "Erase disk" in the installer deletes everything on that disk.
+
+## Try it
+
+1. Open the latest green run of [Build MekOS](https://github.com/z00mggwp/mekos/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess) and download `mekos-iso`. You need to be signed in to GitHub, and the file is there for 14 days.
+2. Unpack it and start the `.iso` in a virtual machine such as VirtualBox, with 4 GB of memory or more. For VirtualBox, choose Debian (64-bit).
+3. The desktop opens by itself. Nothing is installed until you open "Install MekOS" in the dock.
+
+![A Windows program on MekOS](docs/windows-program.png)
 
 ## What it is made of
 
@@ -34,7 +42,7 @@ docker run --rm --privileged -v "$PWD:/mekos" -w /mekos debian:trixie sh -c \
   'apt-get update && apt-get install -y live-build apt-utils ca-certificates && ./build.sh'
 ```
 
-`python3 tests/check.py` checks the files and `sh tests/open-exe.sh` tests the Windows program opener. GitHub Actions also builds the ISO and starts it in a virtual machine.
+`python3 tests/check.py` checks the files and `sh tests/open-exe.sh` tests the Windows program opener. GitHub Actions also builds the ISO, uses it in a virtual machine (`tests/use.py`) and installs it (`tests/install.py`).
 
 ## Not affiliated
 

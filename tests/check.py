@@ -29,7 +29,7 @@ files = [p for p in root.rglob('*') if p.is_file() and '.git' not in p.parts]
 for p in files:
     name = p.relative_to(root).as_posix()
     data = p.read_bytes()
-    check(b'\r' not in data, f'{name}: Windows line endings')
+    check(p.suffix == '.png' or b'\r' not in data, f'{name}: Windows line endings')
     if data.startswith(b'#!') or p.suffix == '.chroot' and 'hooks' in p.parts:
         check(data.startswith(b'#!/bin/sh\n'), f'{name}: first line must be #!/bin/sh')
     try:
