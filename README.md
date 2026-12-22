@@ -4,12 +4,12 @@ A Linux system for people who like a calm desktop: the menus of the open app at 
 
 ![The desktop of MekOS](docs/desktop.png)
 
-> **Status: works in a virtual machine, not released yet.** Every build is started, used and installed on an empty virtual disk by a test, with BIOS and with UEFI, without internet. It has **not** been tried on a real computer: Wi-Fi, sound, graphics cards, sleep and Secure Boot are untested. **Do not install it on a computer with files you need.** "Erase disk" in the installer deletes everything on that disk.
+> **Status: beta, for virtual machines.** Every build is started, used and installed on an empty virtual disk by a test, with BIOS and with UEFI, without internet. It has **not** been tried on a real computer: Wi-Fi, sound, graphics cards, sleep and Secure Boot are untested. **Do not install it on a computer with files you need.** "Erase disk" in the installer deletes everything on that disk.
 
 ## Try it
 
-1. Open the latest green run of [Build MekOS](https://github.com/z00mggwp/mekos/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess) and download `mekos-iso`. You need to be signed in to GitHub, and the file is there for 14 days.
-2. Unpack it and start the `.iso` in a virtual machine such as VirtualBox, with 4 GB of memory or more. For VirtualBox, choose Debian (64-bit).
+1. Download both parts of the ISO from the [beta release](https://github.com/z00mggwp/mekos/releases/tag/v0.1.0-beta.1) and join them. The commands for Windows, Linux and macOS are on that page.
+2. Start `mekos.iso` in a virtual machine such as VirtualBox, with 4 GB of memory or more. For VirtualBox, choose Debian (64-bit).
 3. The desktop opens by itself. Nothing is installed until you open "Install MekOS" in the dock.
 
 ![A Windows program on MekOS](docs/windows-program.png)

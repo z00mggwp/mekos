@@ -1,0 +1,67 @@
+name: Publish a tested ISO
+
+# Publishes the file that a green run of "Build MekOS" made and tested. Nothing is built again.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Number of the green run of Build MekOS
+        required: true
+      tag:
+        description: New tag, such as v0.1.0-beta.1
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ inputs.run }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the run
+        run: |
+          echo "$RUN" | grep -Eq '^[0-9]+$'
+          echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$'
+          gh api "repos/$GH_REPO/actions/runs/$RUN" > run.json
+          jq -e '.conclusion == "success" and .head_branch == "main" and .path == ".github/workflows/build.yml"' run.json
+          echo "SHA=$(jq -r .head_sha run.json)" >> "$GITHUB_ENV"
+      - name: Get the tested ISO
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          gh run download "$RUN" --name mekos-iso --dir iso
+          cd iso && ls -l && sha256sum -c SHA256SUMS
+      - name: Split it, because a release file can be 2 GB at most
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends xorriso
+          mkdir out
+          iso=$(cd iso && ls mekos-*.iso)
+          split -b 1900M --numeric-suffixes=1 -a 3 "iso/$iso" "out/$iso."
+          xorriso -osirrox on -indev "iso/$iso" -extract /live/filesystem.packages out/packages.txt
+          chmod u+w out/packages.txt
+          test -s out/packages.txt
+          cp iso/SHA256SUMS out/SHA256SUMS
+          (cd out && sha256sum "$iso".0* >> SHA256SUMS)
+          cat out/SHA256SUMS; ls -l out; wc -l out/packages.txt
+          rm -r iso
+      - name: Upload as a draft
+        run: |
+          gh release create "$TAG" --draft --prerelease --target "$SHA" \
+            --title "MekOS ${TAG#v}" --notes-file "docs/releases/$TAG.md" out/*
+      - name: Download it again, join it and compare
+        run: |
+          rm -r out
+          gh release download "$TAG" --dir back
+          cd back
+          iso=$(ls mekos-*.iso.001 | sed 's/\.001$//')
+          cat "$iso".0* > "$iso"
+          sha256sum -c SHA256SUMS
+      - name: Make it public
+        run: gh release edit "$TAG" --draft=false --prerelease
