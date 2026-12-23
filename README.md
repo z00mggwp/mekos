@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # MekOS
 
 A Linux system for people who like a calm desktop: the menus of the open app at the top, a dock at the bottom, search with one shortcut. It also opens Windows programs with a double click.
